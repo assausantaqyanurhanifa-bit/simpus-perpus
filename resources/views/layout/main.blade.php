@@ -47,6 +47,14 @@
                 <a href="{{ route('peminjaman.index') }}" class="nav-link {{ Request::is('peminjaman*') ? 'active' : '' }}">🔄 Transaksi Perpus</a>
                 <a href="{{ route('laporan') }}" class="nav-link {{ Request::is('laporan*') ? 'active' : '' }}">📋 Laporan</a>
             </nav>
+            <hr class="text-secondary">
+            <div class="px-2">
+                <div class="text-white-50 small mb-2">👤 {{ auth()->user()->name ?? 'Admin' }}</div>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-light btn-sm w-100">🚪 Logout</button>
+                </form>
+            </div>
         </div>
 
         <!-- Main Content Area -->
