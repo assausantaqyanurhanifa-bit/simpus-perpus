@@ -1,0 +1,45 @@
+# CARA JALANIN DI LARAGON (setelah folder ini di-extract ke C:\laragon\www\simpus-perpus)
+
+File .env SUDAH DIBUAT dan sudah diisi APP_KEY otomatis, jadi kamu TIDAK PERLU:
+- copy .env.example .env
+- php artisan key:generate
+
+Cukup jalankan ini di terminal Laragon, SATU PER SATU (Enter dulu tiap baris,
+jangan sekaligus paste banyak baris):
+
+1. Pastikan Laragon sudah Start (Apache/Nginx + MySQL nyala, tombol hijau)
+
+2. cd ke folder project (kalau terminal Laragon start dari www):
+   cd simpus-perpus
+
+3. Install dependency PHP (folder vendor sengaja tidak disertakan biar zip kecil):
+   composer install
+
+4. Buat database-nya (nama harus PERSIS "simpus_perpus" sesuai .env):
+   mysql -u root -e "CREATE DATABASE simpus_perpus"
+
+5. Jalankan migration + seeder (bikin semua tabel + akun admin default):
+   php artisan migrate --seed
+
+6. Jalankan test, pastikan hasilnya "9 passed" (screenshot ini buat laporan!):
+   php artisan test
+
+7. Jalankan aplikasinya:
+   php artisan serve
+
+8. Buka browser ke: http://127.0.0.1:8000
+   Login pakai:
+   Email    : admin@simpus.test
+   Password : password123
+
+   (Ganti password ini nanti sebelum di-deploy ke publik, edit di
+   database/seeders/DatabaseSeeder.php lalu jalankan ulang migrate:fresh --seed)
+
+---
+KALAU composer install ERROR (versi PHP kurang, extension belum aktif):
+- Cek versi PHP Laragon di menu Laragon > kanan klik > PHP > pilih versi 8.1 ke atas
+- Pastikan extension pdo_mysql, mbstring, openssl aktif (Laragon > PHP > php.ini)
+
+KALAU migrate ERROR "Access denied" / "Unknown database":
+- Pastikan MySQL Laragon sudah Start
+- Cek ulang nama database di .env (DB_DATABASE) sama persis dengan yang di-CREATE
